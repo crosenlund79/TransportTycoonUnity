@@ -26,11 +26,23 @@ Player-facing documentation (controls, time mapping, benchmark, build): `README.
 - [x] 6. Procedural audio + smoke/exhaust/loading/floating-money effects
 - [x] 7. Benchmark scenario + runner + F3 overlay + Low/Medium/High presets
 - [x] 8. Visual refinement from engine captures (relief, water, palette, night lights, UI)
-- [ ] 9. Final build, benchmark measurements, report (in progress)
+- [x] 9. Windows build (`Builds/Prototype001/IronvaleTransport.exe`), benchmark measurements, report
 
 ## Current state
 Playable end to end in the Editor and the Windows build. See the final report for verified
 features, acceptance results and known issues.
+
+## Benchmark (final build, i5-12600K / RTX 3070 Ti, 1920×1080 windowed, High, vSync off)
+| Vehicles | 1× avg FPS | 1× 99th pct | 4× avg FPS | 4× 99th pct | sim ms/frame (4×) |
+|---|---|---|---|---|---|
+| 50 | 674 | 2.06 ms | 631 | 2.39 ms | 0.01 |
+| 100 | 561 | 6.13 ms | 589 | 5.75 ms | 0.01 |
+| 250 | 487 | 5.81 ms | 448 | 5.73 ms | 0.04 |
+| 500 | 274 | 5.04 ms | 271 | 5.40 ms | 0.28 |
+
+## Known issues
+- Building from the Editor right after a Play Mode session can log a URP preprocessor error about
+  the destroyed runtime pipeline-asset copy; a domain reload before building avoids it.
 
 ## Key decisions / assumptions
 - 1 game day = 2 real seconds at 1× (8× = 0.25 s/day). Day/night visual cycle is decoupled
