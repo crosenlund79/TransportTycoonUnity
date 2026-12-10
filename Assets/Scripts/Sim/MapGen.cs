@@ -49,9 +49,9 @@ namespace TT.Sim
                 {
                     float e = n1.Fbm(cx * 0.028f, cy * 0.028f, 5);
                     float hill = Mathf.Clamp01(n2.Fbm(cx * 0.011f + 50, cy * 0.011f + 50, 2) * 1.8f + 0.45f);
-                    float h = 3.5f + e * (3f + 11f * hill);
-                    // gentle rise towards some edges for variety
-                    m.SetC(cx, cy, Mathf.Clamp(Mathf.RoundToInt(h), 1, 13));
+                    // plains where hill ~ 0, rolling hills and higher ridges where hill ~ 1
+                    float h = 4.5f + e * (6f + 26f * hill) + hill * 2.5f;
+                    m.SetC(cx, cy, Mathf.Clamp(Mathf.RoundToInt(h), 1, 15));
                 }
         }
 
@@ -434,14 +434,14 @@ namespace TT.Sim
                             if (m.In(x + dx, y + dy) && m.At(x + dx, y + dy).Terrain == Terrain.Water) nearWater = true;
                     int maxH = m.MaxH(x, y);
                     if (nearWater && maxH <= 2 && t.Struct == StructType.None && t.Road == 0) t.Terrain = Terrain.Sand;
-                    else if (maxH >= 11) t.Terrain = Terrain.Rock;
-                    else if (maxH >= 8 && rng.Chance(0.5f)) t.Terrain = Terrain.Rough;
+                    else if (maxH >= 13) t.Terrain = Terrain.Rock;
+                    else if (maxH >= 10 && rng.Chance(0.5f)) t.Terrain = Terrain.Rough;
                     if (!m.IsBuildableLand(x, y)) continue;
                     var town = w.NearestTown(x, y, out int td);
                     float f = trees.Fbm(x * 0.07f, y * 0.07f, 3);
                     bool inTown = town != null && td <= town.Radius + 1;
-                    if (!inTown && f > 0.12f && t.Terrain != Terrain.Sand)
-                        t.Trees = (byte)Mathf.Clamp(Mathf.RoundToInt((f - 0.12f) * 14f) + 1, 1, 4);
+                    if (!inTown && f > 0.03f && t.Terrain != Terrain.Sand)
+                        t.Trees = (byte)Mathf.Clamp(Mathf.RoundToInt((f - 0.03f) * 18f) + 1, 1, 4);
                     else if (!inTown && rng.Chance(0.025f)) t.Trees = 1;
                     if (t.Trees == 0 && town != null && td > town.Radius + 1 && td < town.Radius + 9 && fields.Fbm(x * 0.12f, y * 0.12f, 2) > 0.08f && m.IsFlat(x, y))
                         t.Terrain = Terrain.Field;
