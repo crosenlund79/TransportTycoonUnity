@@ -413,6 +413,11 @@ namespace TT.Sim
             {
                 if (StationTick(w, dt))
                 {
+                    if (Trail.Count > 0 && Cars.Count > 0)
+                    {
+                        int tt = Trail[Trail.Count - 1].Tile;
+                        w.PlaySound(Cars[0].Def.Kind == VehicleKind.Locomotive && Cars[0].Def.Style == 0 ? "whistle" : "horn", tt % w.Map.W, tt / w.Map.W);
+                    }
                     DepartStation();
                     Plan(w, true);
                 }
@@ -731,7 +736,7 @@ namespace TT.Sim
             }
             if (State == VState.AtStation)
             {
-                if (StationTick(w, dt)) { DepartStation(); Plan(w); }
+                if (StationTick(w, dt)) { w.PlaySound("road_depart", Seg.Tile % w.Map.W, Seg.Tile / w.Map.W); DepartStation(); Plan(w); }
                 return;
             }
             if (Stopped) { Speed = Mathf.Max(0, Speed - Decel * dt); if (Speed <= 0) Wait = WaitKind.Stopped; Advance(w, Speed * dt); return; }

@@ -118,6 +118,7 @@ namespace TT.Sim
                     ChunkVersion[cy * ChunksX + cx]++;
                 }
         }
+        public int ChunkVersionSum() { int s = 0; for (int i = 0; i < ChunkVersion.Length; i++) s += ChunkVersion[i]; return s; }
         public void MarkAllDirty() { for (int i = 0; i < ChunkVersion.Length; i++) ChunkVersion[i]++; TerrainVersion++; RailVersion++; RoadVersion++; }
 
         // Corner order: 0=SW(x,y) 1=SE(x+1,y) 2=NE(x+1,y+1) 3=NW(x,y+1)

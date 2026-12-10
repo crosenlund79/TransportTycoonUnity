@@ -6,6 +6,7 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
+using UnityEngine.UIElements;
 
 /// <summary>Creates the generated project assets (materials, post-processing, main scene). Idempotent.</summary>
 public static class ProjectSetup
@@ -35,10 +36,29 @@ public static class ProjectSetup
             m.SetTexture("_BaseMap", SmokeTexture());
         });
 
+        BuildUi();
         var profile = BuildProfile();
         BuildScene(profile);
         AssetDatabase.SaveAssets();
         return "ok";
+    }
+
+    static void BuildUi()
+    {
+        Directory.CreateDirectory("Assets/Resources/UI");
+        const string tssPath = "Assets/Resources/UI/Theme.tss";
+        if (!File.Exists(tssPath)) { File.WriteAllText(tssPath, "@import url(\"unity-theme://default\");\n"); AssetDatabase.ImportAsset(tssPath); }
+        var theme = AssetDatabase.LoadAssetAtPath<ThemeStyleSheet>(tssPath);
+        const string psPath = "Assets/Resources/UI/Panel.asset";
+        var ps = AssetDatabase.LoadAssetAtPath<UnityEngine.UIElements.PanelSettings>(psPath);
+        if (ps == null) { ps = ScriptableObject.CreateInstance<UnityEngine.UIElements.PanelSettings>(); AssetDatabase.CreateAsset(ps, psPath); }
+        ps.themeStyleSheet = theme;
+        ps.scaleMode = UnityEngine.UIElements.PanelScaleMode.ScaleWithScreenSize;
+        ps.referenceResolution = new Vector2Int(1920, 1080);
+        ps.screenMatchMode = UnityEngine.UIElements.PanelScreenMatchMode.MatchWidthOrHeight;
+        ps.match = 0.5f;
+        ps.sortingOrder = 10;
+        EditorUtility.SetDirty(ps);
     }
 
     static void Mat(string name, string shader, System.Action<Material> cfg)

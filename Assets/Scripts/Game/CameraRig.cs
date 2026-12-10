@@ -41,6 +41,7 @@ namespace TT.Game
         }
         public void SnapTo(Vector3 p, float distance)
         {
+            FollowVehicle = -1;
             Focus = targetFocus = new Vector3(p.x, 0, p.z);
             Distance = targetDistance = distance;
             Apply();
