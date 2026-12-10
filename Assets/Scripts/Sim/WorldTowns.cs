@@ -16,10 +16,10 @@ namespace TT.Sim
         void TownMonthlyGrowth(Town town)
         {
             int served = town.PaxPickedUpLast + town.PaxDeliveredLast;
-            float service = served / 30f + town.GoodsReceivedLast / 12f;
+            float service = served / 15f + town.GoodsReceivedLast / 8f;
             town.ServiceLevel = Mathf.Clamp01(service / 20f);
-            town.GrowthPoints += 0.25f + service;
-            float threshold = 3f + town.Houses.Count / 12f;
+            town.GrowthPoints += 0.2f + service;
+            float threshold = 2.5f + town.Houses.Count / 16f;
             int built = 0;
             int before = town.Population;
             while (town.GrowthPoints >= threshold && built < 4)

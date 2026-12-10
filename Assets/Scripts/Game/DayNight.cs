@@ -110,14 +110,14 @@ namespace TT.Game
                     foreach (var p in lamps)
                     {
                         float d = (p - focus).sqrMagnitude;
-                        if (d < maxD * maxD) cands.Add((d, p, new Color(1f, 0.82f, 0.55f), 1.6f));
+                        if (d < maxD * maxD) cands.Add((d, p + Vector3.up * 0.35f, new Color(1f, 0.82f, 0.55f) * 0.22f, 1.3f));
                     }
                 if (vv != null)
                     foreach (var kv in vv.Infos)
                     {
-                        Vector3 p = kv.Value.Pos + kv.Value.Fwd * 0.55f + Vector3.up * 0.15f;
+                        Vector3 p = kv.Value.Pos + kv.Value.Fwd * 0.9f + Vector3.up * 0.45f; // well above the road: inverse-square falloff explodes near the surface
                         float d = (p - focus).sqrMagnitude * 0.6f; // prefer vehicles slightly
-                        if (d < maxD * maxD) cands.Add((d, p, new Color(1f, 0.93f, 0.75f), 1.2f));
+                        if (d < maxD * maxD) cands.Add((d, p, new Color(1f, 0.9f, 0.7f) * 0.16f, 1.0f));
                     }
                 cands.Sort((a, b) => a.d.CompareTo(b.d));
             }
@@ -131,7 +131,7 @@ namespace TT.Game
                     l.transform.position = cands[i].p;
                     l.color = cands[i].c;
                     l.range = cands[i].range;
-                    l.intensity = 1.8f * fade;
+                    l.intensity = 1.6f * fade;
                 }
                 else l.enabled = false;
             }

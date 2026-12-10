@@ -23,6 +23,9 @@ namespace TT.Game
         void Awake()
         {
             I = this;
+            // consistent number formatting (1,575 / 1.72) regardless of the Windows locale
+            System.Globalization.CultureInfo.DefaultThreadCurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
+            System.Threading.Thread.CurrentThread.CurrentCulture = System.Globalization.CultureInfo.InvariantCulture;
             Application.targetFrameRate = -1;
             QualitySettings.vSyncCount = 0;
             GameSettings.Load();

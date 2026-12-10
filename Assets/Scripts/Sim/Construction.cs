@@ -845,6 +845,7 @@ namespace TT.Sim
             if (p == null || !p.Valid) { error = p?.Error ?? "Nothing to build"; return false; }
             if (!w.CanAfford(p.Cost)) { error = $"Not enough money — this costs {Money.Format(p.Cost)} but you have {Money.Format(w.Company.Money)}. Take a loan in the finance window."; return false; }
             p.Apply?.Invoke();
+            if (w.CoverageDirty) w.RebuildCoverage(); // station flags and catchment are correct immediately, even while paused
             w.Company.Book(Ledger.Construction, -p.Cost);
             if (p.Tiles.Count > 0)
                 w.PlaySound(p.Tool == BuildTool.Demolish ? "demolish" : "build", p.Tiles[0].X, p.Tiles[0].Y);

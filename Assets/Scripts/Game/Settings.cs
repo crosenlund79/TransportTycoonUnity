@@ -48,6 +48,7 @@ namespace TT.Game
         public static void ApplyDisplay()
         {
             if (Application.isEditor) return;
+            foreach (var a in System.Environment.GetCommandLineArgs()) if (a == "-screen-width" || a == "-screen-fullscreen") return; // explicit command line wins
             if (Width > 0 && Height > 0) Screen.SetResolution(Width, Height, Fullscreen ? FullScreenMode.FullScreenWindow : FullScreenMode.Windowed);
             else Screen.fullScreenMode = Fullscreen ? FullScreenMode.FullScreenWindow : FullScreenMode.Windowed;
         }

@@ -327,6 +327,9 @@ namespace TT.Game.UI
                     {
                         servSig = sg; serving.Clear();
                         if (vs.Count == 0) serving.Add(U.L("None. Buy a vehicle in a depot and give it orders to this station.", 13, U.Dim));
+                        var dests = new SortedSet<string>();
+                        foreach (var v in vs) foreach (var o in v.Orders) if (o.Kind == OrderKind.Station && o.Target != st.Id) dests.Add(W.StationName(o.Target));
+                        if (dests.Count > 0) serving.Add(U.L("Connections: " + string.Join(", ", dests), 12, U.Dim));
                         foreach (var v in vs) { var vv = v; serving.Add(U.Row(U.L(v.Name, 13), U.Grow(), U.B("Open", () => OpenVehicle(vv), 56))); }
                     }
                 };

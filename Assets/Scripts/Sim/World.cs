@@ -324,6 +324,7 @@ namespace TT.Sim
                     if (waiting > 600) target -= 0.2f; else if (waiting > 300) target -= 0.1f; else if (waiting < 100) target += 0.05f;
                     target = Mathf.Clamp(target, 0.15f, 0.92f);
                     st.Rating[c] = Mathf.MoveTowards(st.Rating[c], target, 0.02f);
+                    if (waiting > 250) { int leave = (waiting - 250) / 25; if (leave > 0) { st.Lost[c] += st.Waiting[c].Discard(leave); waiting -= leave; } } // long queues slowly give up
                     int over = waiting - Rules.StationCargoLimit;
                     if (over > 0) st.Lost[c] += st.Waiting[c].Discard(over);
                 }

@@ -23,6 +23,7 @@ namespace TT.Game.UI
         readonly List<(VisualElement e, float until)> toasts = new List<(VisualElement, float)>();
         float hudRefresh;
         public Minimap Map;
+        Signs signs;
 
         public bool PointerOverUI()
         {
@@ -51,6 +52,7 @@ namespace TT.Game.UI
             root = doc.rootVisualElement;
             root.pickingMode = PickingMode.Ignore;
             root.style.flexGrow = 1;
+            signs = new Signs(this, Layer("signs"));
             hud = Layer("hud"); winLayer = Layer("windows"); toastLayer = Layer("toasts"); menuLayer = Layer("menus");
             BuildHud();
             tipLabel = U.L("", 13); tipLabel.style.position = Position.Absolute; tipLabel.style.backgroundColor = new Color(0.05f, 0.06f, 0.08f, 0.95f);
@@ -212,6 +214,7 @@ namespace TT.Game.UI
                 }
                 Map?.Update();
             }
+            signs?.Update();
             for (int i = toasts.Count - 1; i >= 0; i--)
             {
                 if (Time.unscaledTime > toasts[i].until || toasts[i].e.parent == null) { toasts[i].e.RemoveFromHierarchy(); toasts.RemoveAt(i); }

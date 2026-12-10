@@ -29,7 +29,7 @@ namespace TT.Game
         {
             var mb = new MeshBuilder();
             // flat fan on the ground: unit length along +z, fades by vertex alpha
-            Color32 near = new Color32(255, 236, 190, 120), far = new Color32(255, 236, 190, 0);
+            Color32 near = new Color32(255, 236, 190, 70), far = new Color32(255, 236, 190, 0);
             int n = 6;
             for (int i = 0; i < n; i++)
             {

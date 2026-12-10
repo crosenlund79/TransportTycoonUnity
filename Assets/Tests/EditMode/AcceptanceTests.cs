@@ -252,5 +252,27 @@ namespace TT.Tests
             var d2 = s.C.PlanDemolish(18, 10, 18, 10);
             Assert.IsFalse(d2.Valid);
         }
+
+        [Test]
+        public void B3_Benchmark_AllVehiclesDeployAndKeepMoving()
+        {
+            var s = Benchmark.Build(250, out int trains, out int road);
+            Assert.AreEqual(100, trains); Assert.AreEqual(150, road);
+            s.RunDays(60);
+            int active = 0; foreach (var v in s.W.Vehicles) if (v.State != VState.InDepot) active++;
+            Assert.AreEqual(250, active, "every benchmark vehicle should have left its depot");
+            int trips0 = 0; foreach (var v in s.W.Vehicles) trips0 += v.TripsCompleted;
+            int minMoving = int.MaxValue;
+            for (int d = 0; d < 30; d++)
+            {
+                s.RunDays(1);
+                int moving = 0; foreach (var v in s.W.Vehicles) if (v.CurrentSpeed > 0.01f) moving++;
+                minMoving = System.Math.Min(minMoving, moving);
+            }
+            int trips1 = 0; foreach (var v in s.W.Vehicles) trips1 += v.TripsCompleted;
+            UnityEngine.Debug.Log($"[B3] 250 vehicles: trips in 30 days {trips1 - trips0}, minimum moving at a daily sample {minMoving}");
+            Assert.Greater(trips1 - trips0, 250, "vehicles should keep completing trips (no deadlock)");
+            Assert.Greater(minMoving, 125, "at least half the vehicles should be moving at any sampled moment");
+        }
     }
 }

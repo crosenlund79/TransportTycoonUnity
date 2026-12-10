@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
@@ -37,7 +38,7 @@ namespace TT.Game
         {
             if (phase < 0 || boot.Session.W == null || !boot.Session.Benchmark) { phase = -1; return; }
             var w = boot.Session.W;
-            float now = Time.realtimeSinceStartup;
+            float now = UnityEngine.Time.realtimeSinceStartup;
             int active = 0, mov = 0;
             foreach (var v in w.Vehicles) { if (v.State != VState.InDepot) active++; if (v.CurrentSpeed > 0.01f) mov++; }
             if (phase == 0)
@@ -45,7 +46,7 @@ namespace TT.Game
                 if (active >= total || now - phaseStart > DeployLimit)
                 {
                     deploySeconds = now - phaseStart;
-                    report.AppendLine($"Deployment: {active}/{total} vehicles out of depots after {deploySeconds:0} s real time ({w.DateText}).");
+                    report.AppendLine(FormattableString.Invariant($"Deployment: {active}/{total} vehicles out of depots after {deploySeconds:0} s real time ({w.DateText})."));
                     NextPhase(1, 1);
                 }
                 return;
@@ -78,7 +79,7 @@ namespace TT.Game
             float worst = frames[frames.Count - 1];
             float sim = 0; foreach (var s in simMs) sim += s; sim /= Mathf.Max(1, simMs.Count);
             float movAvg = 0; int movMin = int.MaxValue; foreach (var m in moving) { movAvg += m; movMin = Mathf.Min(movMin, m); } movAvg /= Mathf.Max(1, moving.Count);
-            report.AppendLine($"[{speed}] {frames.Count} frames: avg {1f / avg:0.0} FPS ({avg * 1000:0.00} ms), median {p50 * 1000:0.00} ms, 99th pct {p99 * 1000:0.00} ms (1% low {1f / p99:0.0} FPS), worst {worst * 1000:0.0} ms; simulation {sim:0.00} ms/frame; active {active}/{total}; moving at any instant avg {movAvg:0} (min {movMin}).");
+            report.AppendLine(FormattableString.Invariant($"[{speed}] {frames.Count} frames: avg {1f / avg:0.0} FPS ({avg * 1000:0.00} ms), median {p50 * 1000:0.00} ms, 99th pct {p99 * 1000:0.00} ms (1% low {1f / p99:0.0} FPS), worst {worst * 1000:0.0} ms; simulation {sim:0.00} ms/frame; active {active}/{total}; moving at any instant avg {movAvg:0} (min {movMin})."));
         }
 
         void Finish()

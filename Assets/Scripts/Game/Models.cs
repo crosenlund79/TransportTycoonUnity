@@ -480,6 +480,10 @@ namespace TT.Game
 
         public static VehicleModel Vehicle(int defId, CargoType cargo, int livery)
         {
+            var def0 = VehicleDef.Get(defId);
+            // liveries only matter for buses, trucks and diesel locomotives; wagons and steam share one model
+            livery = (def0.Kind == VehicleKind.Wagon || (def0.Kind == VehicleKind.Locomotive && def0.Style == 0)) ? 0 : ((livery % Pal.Liveries.Length) + Pal.Liveries.Length) % Pal.Liveries.Length;
+            if (def0.Kind == VehicleKind.Bus || def0.Kind == VehicleKind.Locomotive) cargo = def0.Cargo;
             long key = defId * 10000L + (int)cargo * 100 + livery;
             if (cache.TryGetValue(key, out var vm)) return vm;
             EnsureWheelMeshes();
